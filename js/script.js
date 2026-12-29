@@ -1,4 +1,4 @@
-const TEL = "52156 5968 1866";
+const TEL = "5215659681866";
 
 function waLink(msg){
   return `https://wa.me/${TEL}?text=${encodeURIComponent(msg)}`;
