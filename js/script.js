@@ -9,8 +9,8 @@ function pedirInfo(modalidad){
   window.open(waLink(msg), '_blank');
 }
 
-document.getElementById('cta-general').href = waLink("Hola Fátima, me gustaría más información sobre las clases de regularización.");
-document.getElementById('float-wa').href = waLink("Hola Fátima, tengo una duda sobre las clases de regularización.");
+document.getElementById('cta-general').href = waLink("Hola Fatima, me gustaría más información sobre las clases de regularización.");
+document.getElementById('float-wa').href = waLink("Hola Fatima, tengo una duda sobre las clases de regularización.");
 
 const head = document.getElementById('head');
 addEventListener('scroll', () => head.classList.toggle('scrolled', scrollY > 10));
