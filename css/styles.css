@@ -103,3 +103,206 @@ footer b{font-family:var(--head);font-size:1.3rem;color:#fff;display:block;margi
   .about__pic{max-width:220px;margin:auto}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* =========================================
+   PREXEL — NAVIDAD EN EDUCAMENTE
+========================================= */
+
+.christmas-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  z-index: 9999;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    #d62828,
+    #ffd166,
+    #16834a,
+    #d62828,
+    #ffd166,
+    #16834a
+  );
+
+  background-size: 300% 100%;
+  animation: christmasLights 8s linear infinite;
+}
+
+@keyframes christmasLights {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+/* Nieve */
+
+.snow-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  opacity: .75;
+  text-shadow: 0 0 5px rgba(255,255,255,.8);
+
+  animation: snowFall linear infinite;
+  will-change: transform;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+  }
+
+  100% {
+    transform: translate3d(35px, 105vh, 0) rotate(360deg);
+  }
+}
+
+/* Decoraciones */
+
+.christmas-decoration {
+  position: fixed;
+  z-index: 1001;
+  pointer-events: none;
+  font-size: 30px;
+  opacity: .85;
+  animation: christmasFloat 4s ease-in-out infinite;
+}
+
+.christmas-top-left {
+  top: 85px;
+  left: 12px;
+}
+
+.christmas-top-right {
+  top: 160px;
+  right: 15px;
+  animation-delay: 1s;
+}
+
+.christmas-bottom-left {
+  bottom: 25px;
+  left: 15px;
+  animation-delay: 2s;
+}
+
+.christmas-bottom-right {
+  bottom: 100px;
+  right: 12px;
+  animation-delay: .5s;
+}
+
+@keyframes christmasFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
+/* =========================================
+   CRÉDITO PREXEL TECNOLOGÍAS
+========================================= */
+
+.developer-credit {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.developer-label {
+  font-size: 11px;
+  opacity: .7;
+  letter-spacing: 1px;
+}
+
+.prexel-glitch {
+  position: relative;
+  display: inline-block;
+  color: #f5bd45;
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 2px;
+  transition: color .3s ease;
+}
+
+.prexel-glitch:hover {
+  color: #fff;
+  animation: prexelGlitch .35s steps(2, end) infinite;
+}
+
+.prexel-glitch::before,
+.prexel-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.prexel-glitch:hover::before {
+  color: #ff4444;
+  opacity: .8;
+  transform: translate(-2px, 1px);
+  clip-path: inset(0 0 50% 0);
+}
+
+.prexel-glitch:hover::after {
+  color: #49e6bd;
+  opacity: .8;
+  transform: translate(2px, -1px);
+  clip-path: inset(50% 0 0 0);
+}
+
+@keyframes prexelGlitch {
+  0% { transform: translate(0); }
+  25% { transform: translate(1px, -1px); }
+  50% { transform: translate(-1px, 1px); }
+  75% { transform: translate(1px, 1px); }
+  100% { transform: translate(0); }
+}
+
+.developer-author {
+  font-size: 10px;
+  opacity: .55;
+}
+
+/* Accesibilidad y móviles */
+
+@media (max-width: 600px) {
+  .christmas-decoration {
+    font-size: 23px;
+  }
+
+  .christmas-top-left {
+    top: 75px;
+  }
+
+  .christmas-top-right {
+    top: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .christmas-decoration,
+  .christmas-lights,
+  .prexel-glitch {
+    animation: none !important;
+  }
+}
