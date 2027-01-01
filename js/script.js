@@ -5,7 +5,7 @@ function waLink(msg){
 }
 
 function pedirInfo(modalidad){
-  const msg = `Hola Fátima, me interesa información sobre las clases de regularización, modalidad ${modalidad}.`;
+  const msg = `Hola Fatima, me interesa información sobre las clases de regularización, modalidad ${modalidad}.`;
   window.open(waLink(msg), '_blank');
 }
 
