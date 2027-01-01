@@ -19,3 +19,41 @@ const menuBtn = document.getElementById('menu-btn');
 const nav = document.getElementById('nav');
 menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
 nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+/* =========================================
+   EDUCAMENTE — NIEVE NAVIDEÑA
+========================================= */
+
+(() => {
+  const container = document.getElementById("snow-container");
+
+  if (!container) return;
+
+  // Respeta las preferencias de accesibilidad.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  // Menos partículas en móviles para optimizar rendimiento.
+  const mobile = window.innerWidth <= 600;
+  const totalSnowflakes = mobile ? 12 : 28;
+
+  const symbols = ["❄", "✦", "•"];
+
+  for (let i = 0; i < totalSnowflakes; i++) {
+    const snow = document.createElement("span");
+
+    snow.className = "snowflake";
+    snow.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    const size = Math.random() * 9 + 5;
+    const duration = Math.random() * 12 + 12;
+
+    snow.style.left = `${Math.random() * 100}%`;
+    snow.style.fontSize = `${size}px`;
+    snow.style.animationDuration = `${duration}s`;
+    snow.style.animationDelay = `${-Math.random() * duration}s`;
+
+    container.appendChild(snow);
+  }
+})();
